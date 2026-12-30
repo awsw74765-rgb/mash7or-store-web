@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر مشهوور | Mashor Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['"Cairo"', 'Tahoma', 'Arial', 'sans-serif']
+          },
+          colors: {
+            galaxy: {
+              bgStart: '#070412',
+              bgMid: '#14092e',
+              bgEnd: '#090518',
+              card: '#130829',
+              cardSoft: '#1b0c3b',
+              neon: '#a855f7',
+              neonBright: '#c084fc',
+              neonDeep: '#7e22ce'
+            }
+          },
+          boxShadow: {
+            halo: '0 0 28px rgba(168, 85, 247, 0.35), 0 0 60px rgba(126, 34, 206, 0.22)',
+            haloStrong: '0 0 36px rgba(192, 132, 252, 0.55), 0 0 80px rgba(147, 51, 234, 0.32)',
+            btnPurple: '0 0 22px rgba(168, 85, 247, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(168, 85, 247, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(139, 92, 246, 0.20), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(109, 40, 217, 0.22), transparent 50%),
+        linear-gradient(165deg, #070412 0%, #14092e 52%, #090518 100%);
+      color: #f8f5ff;
+      overflow-x: hidden;
+    }
+
+    .galaxy-halo-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(85px);
+      z-index: 0;
+    }
+
+    .glass-panel {
+      background: linear-gradient(155deg, rgba(25, 11, 56, 0.88), rgba(13, 6, 30, 0.92));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.25), 0 14px 36px rgba(4, 2, 12, 0.65);
+    }
+
+    .service-card {
+      background: linear-gradient(160deg, rgba(29, 13, 64, 0.86), rgba(14, 7, 32, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(192, 132, 252, 0.26);
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(216, 180, 254, 0.65);
+      box-shadow: 0 0 34px rgba(168, 85, 247, 0.48), 0 14px 28px rgba(6, 3, 18, 0.75);
+    }
+
+    .neon-btn {
+      background: linear-gradient(135deg, #9333ea 0%, #7e22ce 55%, #6b21a8 100%);
+      border: 1px solid rgba(216, 180, 254, 0.45);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.48);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .neon-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 28px rgba(192, 132, 252, 0.72);
+    }
+
+    .neon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      border: 1px solid rgba(134, 239, 172, 0.45);
+      box-shadow: 0 0 22px rgba(34, 197, 94, 0.42);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .whatsapp-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.65);
+    }
+
+    .whatsapp-btn:active {
+      transform: scale(0.97);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-cairo text-purple-50 antialiased selection:bg-purple-500 selection:text-white">
+  <!-- هالات غالاكسي بنفسجية ثابتة في الخلفية -->
+  <div class="galaxy-halo-orb -top-24 -right-24 h-80 w-80 bg-purple-600/30"></div>
+  <div class="galaxy-halo-orb top-1/3 -left-28 h-96 w-96 bg-fuchsia-600/20"></div>
+  <div class="galaxy-halo-orb -bottom-24 right-1/4 h-80 w-80 bg-violet-700/25"></div>
+
+  <div class="relative z-10 mx-auto max-w-6xl px-3.5 pb-16 pt-4 sm:px-6 lg:px-8">
+    <!-- الهيدر الرئيسي -->
+    <header class="glass-panel rounded-3xl p-4 sm:p-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-3.5">
+          <div id="brandLogoBadge" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-purple-300/40 bg-gradient-to-br from-purple-500 via-fuchsia-600 to-indigo-800 text-2xl font-black text-white shadow-haloStrong">
+            M
+          </div>
+          <div class="min-w-0">
+            <h1 id="storeTitleEl" class="truncate text-xl font-black tracking-tight text-white drop-shadow-[0_0_12px_rgba(192,132,252,0.5)] sm:text-2xl">
+              متجر مشهوور | Mashor Store
+            </h1>
+            <p id="storeSubtitleEl" class="mt-0.5 text-xs font-bold text-purple-200/85 sm:text-sm">
+              شحن ألعاب • سوشيال ميديا • اشتراكات • تطبيقات مدفوعة • بيع وشراء حسابات
+            </p>
+          </div>
+        </div>
+
+        <!-- أزرار الأدمن وجلب GET (مزامنة يدوية فقط) -->
+        <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
+          <button id="openAdminBtn" type="button" class="neon-btn inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-extrabold text-white sm:text-sm">
+            <svg class="h-4 w-4 text-purple-200" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>الأدمن</span>
+          </button>
+
+          <button id="headerGetBtn" type="button" class="glass-panel inline-flex items-center gap-2 rounded-2xl border-purple-400/40 px-4 py-2.5 text-xs font-extrabold text-purple-100 shadow-halo transition hover:border-purple-300/70 sm:text-sm">
+            <svg class="h-4 w-4 text-purple-300" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>جلب GET</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط البحث -->
+      <div class="mt-4">
+        <div class="relative">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="ابحث عن خدمة: ببجي، فري فاير، إنستغرام، نتفليكس، كاب كات، حسابات..."
+            class="w-full rounded-2xl border border-purple-400/35 bg-[#0b051c]/90 py-3 pr-11 pl-4 text-sm font-bold text-white placeholder-purple-300/50 outline-none transition focus:border-purple-300 focus:shadow-[0_0_22px_rgba(168,85,247,0.4)]"
+          />
+          <svg class="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-purple-300/80" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- أزرار الأقسام الستة -->
+      <div id="categoryTabs" class="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1"></div>
+    </header>
+
+    <!-- بطاقة الهيرو والتواصل المباشر -->
+    <section class="glass-panel mt-5 rounded-3xl p-5 sm:p-7">
+      <div class="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
+        <div class="space-y-2.5">
+          <div class="inline-flex items-center gap-2 rounded-full border border-purple-300/35 bg-purple-500/15 px-3.5 py-1 text-xs font-extrabold text-purple-200 shadow-[0_0_16px_rgba(168,85,247,0.3)]">
+            <span>6 أقسام رئيسية • 84 خدمة متنوعة • تنفيذ سريع</span>
+          </div>
+          <h2 id="heroHeadlineEl" class="text-xl font-black leading-snug text-white drop-shadow-[0_0_14px_rgba(168,85,247,0.45)] sm:text-2xl">
+            اطلب خدمتك أو اشتراكك فوراً عبر واتساب
+          </h2>
+          <p class="max-w-2xl text-xs font-bold leading-relaxed text-purple-200/80 sm:text-sm">
+            اختر أي خدمة من الأقسام الستة، أدخل الآيدي أو الرابط والملاحظات المطلوبة، ثم أرسل طلبك مباشرة إلى واتساب برسالة منظمة وجاهزة.
+          </p>
+        </div>
+
+        <div class="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
+          <a id="directWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-btn inline-flex flex-1 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-xs font-extrabold text-white sm:flex-initial sm:text-sm">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.82 11.82 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.84 11.84 0 005.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8a9.85 9.85 0 01-5.02-1.37l-.36-.21-3.74.98 1-3.65-.23-.37a9.85 9.85 0 01-1.51-5.27c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 012.89 6.98c0 5.45-4.43 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+            </svg>
+            <span>تواصل واتساب مباشر</span>
+          </a>
+
+          <button id="showAllCategoriesBtn" type="button" class="neon-btn inline-flex flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-xs font-extrabold text-white sm:flex-initial sm:text-sm">
+            <span>عرض كل الأقسام</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- رسالة حالة خفيفة للعميل بدون كشف أي بيانات داخلية أو زوار -->
+      <div id="publicNoticeBar" class="mt-4 hidden rounded-2xl border border-purple-400/35 bg-purple-950/50 px-4 py-2.5 text-xs font-bold text-purple-100"></div>
+    </section>
+
+    <!-- حاوية الأقسام والخدمات -->
+    <main id="storefrontContainer" class="mt-6 space-y-8"></main>
+
+    <!-- الفوتر والروابط الاجتماعية -->
+    <footer class="glass-panel mt-10 rounded-3xl p-5 text-center sm:p-6">
+      <div id="socialLinksBox" class="mb-3 flex flex-wrap items-center justify-center gap-2.5"></div>
+      <p id="copyrightEl" class="text-xs font-bold text-purple-200/75 sm:text-sm">
+        © متجر مشهوور | Mashor Store — جميع الحقوق محفوظة
+      </p>
+    </footer>
+  </div>
+
+  <!-- نافذة طلب الخدمة (الآيدي + الملاحظات + معاينة الرسالة + نسخ + واتساب) -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-3.5 backdrop-blur-md">
+    <div class="glass-panel relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border-purple-300/45 p-5 shadow-haloStrong sm:p-6">
+      <div class="flex items-start justify-between gap-3 border-b border-purple-400/20 pb-3.5">
+        <div>
+          <span id="orderModalCategory" class="inline-block rounded-full border border-purple-400/35 bg-purple-500/20 px-3 py-0.5 text-[11px] font-extrabold text-purple-200"></span>
+          <h3 id="orderModalTitle" class="mt-1.5 text-lg font-black text-white sm:text-xl"></h3>
+          <p id="orderModalPrice" class="mt-0.5 text-xs font-extrabold text-purple-300 sm:text-sm"></p>
+        </div>
+        <button id="closeOrderModalBtn" type="button" class="rounded-xl border border-purple-400/30 bg-purple-950/60 px-3 py-1.5 text-xs font-extrabold text-purple-200 transition hover:bg-purple-800/50">
+          إغلاق
+        </button>
+      </div>
+
+      <form id="orderForm" class="mt-4 space-y-4">
+        <div>
+          <label for="orderIdInput" class="mb-1.5 block text-xs font-extrabold text-purple-100 sm:text-sm">
+            الآيدي (ID) / الرابط / اسم الحساب
+          </label>
+          <input
+            id="orderIdInput"
+            type="text"
+            placeholder="مثال: 5123456789 أو @username أو رابط الحساب"
+            class="w-full rounded-2xl border border-purple-400/35 bg-[#0b051c] px-4 py-2.5 text-sm font-bold text-white placeholder-purple-300/45 outline-none focus:border-purple-300"
+          />
+        </div>
+
+        <div>
+          <label for="orderNotesInput" class="mb-1.5 block text-xs font-extrabold text-purple-100 sm:text-sm">
+            ملاحظات أو تفاصيل إضافية
+          </label>
+          <textarea
+            id="orderNotesInput"
+            rows="2"
+            placeholder="اكتب الكمية أو الباقة أو أي ملاحظات إضافية..."
+            class="w-full rounded-2xl border border-purple-400/35 bg-[#0b051c] px-4 py-2.5 text-sm font-bold text-white placeholder-purple-300/45 outline-none focus:border-purple-300"
+          ></textarea>
+        </div>
+
+        <div>
+          <div class="mb-1.5 flex items-center justify-between">
+            <span class="text-xs font-extrabold text-purple-200">معاينة رسالة الطلب الجاهزة:</span>
+            <button id="copyOrderMsgBtn" type="button" class="rounded-xl border border-purple-400/35 bg-purple-600/25 px-3 py-1 text-xs font-extrabold text-purple-100 transition hover:bg-purple-600/40">
+              نسخ الرسالة
+            </button>
+          </div>
+          <pre id="orderPreviewText" class="whitespace-pre-wrap rounded-2xl border border-purple-400/30 bg-[#070314] p-3.5 text-xs font-bold leading-relaxed text-purple-100"></pre>
+        </div>
+
+        <div class="flex flex-col gap-2.5 pt-1 sm:flex-row">
+          <a id="sendWhatsappLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-btn inline-flex flex-1 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-black text-white">
+            <span>إرسال واتساب</span>
+          </a>
+          <button id="cancelOrderBtn" type="button" class="rounded-2xl border border-purple-400/30 bg-purple-950/60 px-4 py-3 text-xs font-extrabold text-purple-200 transition hover:bg-purple-900/60">
+            رجوع
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة لوحة تحكم الأدمن -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-4">
+    <div class="glass-panel relative max-h-[94vh] w-full max-w-4xl overflow-y-auto rounded-3xl border-purple-300/45 p-4 shadow-haloStrong sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-400/20 pb-3.5">
+        <div>
+          <h2 class="text-lg font-black text-white sm:text-xl">لوحة تحكم الأدمن — Mashor Store</h2>
+          <p class="text-xs font-bold text-purple-200/75">إدارة الأقسام، الخدمات، الإعدادات، والمزامنة اليدوية</p>
+        </div>
+        <button id="closeAdminModalBtn" type="button" class="rounded-xl border border-purple-400/35 bg-purple-950/70 px-3.5 py-2 text-xs font-extrabold text-purple-100 hover:bg-purple-800/60">
+          إغلاق اللوحة
+        </button>
+      </div>
+
+      <!-- بوابة كلمة السر -->
+      <div id="adminLoginGate" class="mx-auto my-6 max-w-md rounded-3xl border border-purple-400/35 bg-[#0d0622]/90 p-5 text-center shadow-halo">
+        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-300/40 bg-purple-600/30 text-purple-200">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h3 class="text-base font-black text-white">تسجيل دخول الأدمن</h3>
+        <p class="mt-1 text-xs font-bold text-purple-200/75">أدخل كلمة السر للوصول إلى أدوات التحكم والمزامنة</p>
+
+        <form id="adminLoginForm" class="mt-4 space-y-3">
+          <input
+            id="adminPasswordInput"
+            type="password"
+            placeholder="كلمة سر الأدمن"
+            class="w-full rounded-2xl border border-purple-400/35 bg-[#080415] px-4 py-2.5 text-center text-sm font-bold text-white placeholder-purple-300/45 outline-none focus:border-purple-300"
+          />
+          <button type="submit" class="neon-btn w-full rounded-2xl py-2.5 text-sm font-black text-white">
+            دخول لوحة التحكم
+          </button>
+        </form>
+        <p id="adminLoginError" class="mt-2.5 min-h-[1.25rem] text-xs font-extrabold text-rose-400"></p>
+      </div>
+
+      <!-- محتوى لوحة الأدمن بعد تسجيل الدخول -->
+      <div id="adminDashboardContent" class="mt-4 hidden space-y-5">
+        <!-- تبويبات لوحة الأدمن -->
+        <div class="no-scrollbar flex gap-2 overflow-x-auto border-b border-purple-400/20 pb-3">
+          <button data-admin-tab="sync" type="button" class="admin-tab-btn neon-btn shrink-0 rounded-2xl px-4 py-2 text-xs font-extrabold text-white">
+            المزامنة السحابية والنسخ
+          </button>
+          <button data-admin-tab="services" type="button" class="admin-tab-btn shrink-0 rounded-2xl border border-purple-400/30 bg-purple-950/60 px-4 py-2 text-xs font-extrabold text-purple-100">
+            إدارة الخدمات
+          </button>
+          <button data-admin-tab="settings" type="button" class="admin-tab-btn shrink-0 rounded-2xl border border-purple-400/30 bg-purple-950/60 px-4 py-2 text-xs font-extrabold text-purple-100">
+            إعدادات المتجر والروابط
+          </button>
+          <button data-admin-tab="security" type="button" class="admin-tab-btn shrink-0 rounded-2xl border border-purple-400/30 bg-purple-950/60 px-4 py-2 text-xs font-extrabold text-purple-100">
+            تغيير كلمة السر
+          </button>
+        </div>
+
+        <!-- تبويب 1: المزامنة السحابية والنسخ -->
+        <section id="tab-sync" class="admin-tab-panel space-y-4">
+          <div class="rounded-2xl border border-purple-400/30 bg-[#0d0622]/85 p-4">
+            <h3 class="mb-3 text-sm font-black text-purple-100">معرّفات وبيانات مشروع Firebase (hasan-7e417)</h3>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label for="fsProjectIdInput" class="mb-1 block text-xs font-bold text-purple-200/85">Project ID</label>
+                <input id="fsProjectIdInput" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="fsAppIdInput" class="mb-1 block text-xs font-bold text-purple-200/85">App ID</label>
+                <input id="fsAppIdInput" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="fsApiKeyInput" class="mb-1 block text-xs font-bold text-purple-200/85">API Key</label>
+                <input id="fsApiKeyInput" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="fsAuthDomainInput" class="mb-1 block text-xs font-bold text-purple-200/85">Auth Domain</label>
+                <input id="fsAuthDomainInput" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="fsStorageBucketInput" class="mb-1 block text-xs font-bold text-purple-200/85">Storage Bucket</label>
+                <input id="fsStorageBucketInput" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="fsSenderIdInput" class="mb-1 block text-xs font-bold text-purple-200/85">Messaging Sender ID</label>
+                <input id="fsSenderIdInput" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="fsDocPathInput" class="mb-1 block text-xs font-bold text-purple-200/85">Document Path (مسار المستند)</label>
+                <input id="fsDocPathInput" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button id="saveFsConfigBtn" type="button" class="neon-btn rounded-xl px-4 py-2 text-xs font-extrabold text-white">
+                حفظ الإعدادات
+              </button>
+              <button id="adminGetBtn" type="button" class="glass-panel rounded-xl border-purple-300/40 px-4 py-2 text-xs font-extrabold text-purple-100">
+                جلب GET
+              </button>
+              <button id="adminPutBtn" type="button" class="whatsapp-btn rounded-xl px-4 py-2 text-xs font-extrabold text-white">
+                رفع PUT
+              </button>
+            </div>
+          </div>
+
+          <!-- النسخ الاحتياطي JSON واستعادة الافتراضي -->
+          <div class="rounded-2xl border border-purple-400/30 bg-[#0d0622]/85 p-4">
+            <h3 class="mb-3 text-sm font-black text-purple-100">النسخ الاحتياطي والبيانات الافتراضية</h3>
+            <div class="flex flex-wrap gap-2">
+              <button id="exportJsonBtn" type="button" class="neon-btn rounded-xl px-4 py-2 text-xs font-extrabold text-white">
+                تصدير JSON
+              </button>
+              <label class="glass-panel cursor-pointer rounded-xl border-purple-300/40 px-4 py-2 text-xs font-extrabold text-purple-100">
+                <span>استيراد JSON</span>
+                <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+              </label>
+              <button id="restoreDefaultsBtn" type="button" class="rounded-xl border border-amber-400/40 bg-amber-500/15 px-4 py-2 text-xs font-extrabold text-amber-200 hover:bg-amber-500/25">
+                استعادة 84 خدمة افتراضية
+              </button>
+            </div>
+          </div>
+
+          <!-- سجل المزامنة الخاص بالأدمن فقط -->
+          <div class="rounded-2xl border border-purple-400/30 bg-[#070314] p-4">
+            <div class="mb-2 flex items-center justify-between">
+              <h3 class="text-xs font-black text-purple-200">سجل المزامنة اليدوية (للأدمن فقط)</h3>
+              <button id="clearSyncLogBtn" type="button" class="text-[11px] font-bold text-purple-300/75 hover:text-white">
+                مسح السجل
+              </button>
+            </div>
+            <div id="adminSyncLogBox" class="max-h-40 space-y-1 overflow-y-auto font-mono text-[11px] text-purple-100/90">
+              <div class="text-purple-300/70">جاهز للمزامنة اليدوية عبر (جلب GET) و (رفع PUT).</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- تبويب 2: إدارة الخدمات -->
+        <section id="tab-services" class="admin-tab-panel hidden space-y-4">
+          <div class="rounded-2xl border border-purple-400/30 bg-[#0d0622]/85 p-4">
+            <h3 id="serviceFormHeading" class="mb-3 text-sm font-black text-white">إضافة خدمة جديدة</h3>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label for="srvNameInput" class="mb-1 block text-xs font-bold text-purple-200">اسم الخدمة</label>
+                <input id="srvNameInput" type="text" placeholder="مثال: شحن 660 شدة ببجي" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="srvCatInput" class="mb-1 block text-xs font-bold text-purple-200">القسم</label>
+                <select id="srvCatInput" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300"></select>
+              </div>
+              <div>
+                <label for="srvPriceInput" class="mb-1 block text-xs font-bold text-purple-200">السعر</label>
+                <input id="srvPriceInput" type="text" placeholder="مثال: 15,000 ل.س" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="srvDescInput" class="mb-1 block text-xs font-bold text-purple-200">وصف الخدمة</label>
+                <input id="srvDescInput" type="text" placeholder="وصف مختصر وواضح للخدمة" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button id="saveServiceBtn" type="button" class="neon-btn rounded-xl px-4 py-2 text-xs font-extrabold text-white">
+                حفظ الخدمة
+              </button>
+              <button id="cancelEditServiceBtn" type="button" class="rounded-xl border border-purple-400/30 bg-purple-950/60 px-4 py-2 text-xs font-bold text-purple-200">
+                إلغاء / تفريغ
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-purple-400/30 bg-[#0d0622]/85 p-4">
+            <div class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <h3 class="text-sm font-black text-white">قائمة الخدمات (<span id="adminServicesCount">0</span>)</h3>
+              <input id="adminServiceSearch" type="text" placeholder="ابحث داخل الخدمات..." class="rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-1.5 text-xs font-bold text-white placeholder-purple-300/45 outline-none focus:border-purple-300" />
+            </div>
+            <div id="adminServicesList" class="max-h-80 space-y-2 overflow-y-auto"></div>
+          </div>
+        </section>
+
+        <!-- تبويب 3: إعدادات المتجر والروابط -->
+        <section id="tab-settings" class="admin-tab-panel hidden space-y-4">
+          <div class="rounded-2xl border border-purple-400/30 bg-[#0d0622]/85 p-4">
+            <h3 class="mb-3 text-sm font-black text-white">بيانات المتجر وواتساب</h3>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label for="editStoreName" class="mb-1 block text-xs font-bold text-purple-200">اسم المتجر</label>
+                <input id="editStoreName" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="editBrandLogo" class="mb-1 block text-xs font-bold text-purple-200">شعار الحرف / الرمز</label>
+                <input id="editBrandLogo" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="editWhatsappPhone" class="mb-1 block text-xs font-bold text-purple-200">رقم الواتساب (مع رمز الدولة)</label>
+                <input id="editWhatsappPhone" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="editCopyright" class="mb-1 block text-xs font-bold text-purple-200">نص حقوق الملكية</label>
+                <input id="editCopyright" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="editStoreSubtitle" class="mb-1 block text-xs font-bold text-purple-200">الوصف الفرعي</label>
+                <input id="editStoreSubtitle" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="editHeroHeadline" class="mb-1 block text-xs font-bold text-purple-200">عنوان بطاقة الهيرو</label>
+                <input id="editHeroHeadline" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="editTelegramUrl" class="mb-1 block text-xs font-bold text-purple-200">رابط تيليغرام</label>
+                <input id="editTelegramUrl" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="editInstagramUrl" class="mb-1 block text-xs font-bold text-purple-200">رابط إنستغرام</label>
+                <input id="editInstagramUrl" type="text" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+            </div>
+            <div class="mt-4">
+              <button id="saveStoreSettingsBtn" type="button" class="neon-btn rounded-xl px-5 py-2.5 text-xs font-extrabold text-white">
+                حفظ إعدادات المتجر
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- تبويب 4: تغيير كلمة السر -->
+        <section id="tab-security" class="admin-tab-panel hidden space-y-4">
+          <div class="max-w-md rounded-2xl border border-purple-400/30 bg-[#0d0622]/85 p-4">
+            <h3 class="mb-3 text-sm font-black text-white">تغيير كلمة سر الأدمن (SHA-256)</h3>
+            <div class="space-y-3">
+              <div>
+                <label for="newPassInput" class="mb-1 block text-xs font-bold text-purple-200">كلمة السر الجديدة</label>
+                <input id="newPassInput" type="password" placeholder="4 أحرف أو أكثر" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <div>
+                <label for="confirmPassInput" class="mb-1 block text-xs font-bold text-purple-200">تأكيد كلمة السر الجديدة</label>
+                <input id="confirmPassInput" type="password" placeholder="أعد كتابة كلمة السر" class="w-full rounded-xl border border-purple-400/35 bg-[#070314] px-3 py-2 text-xs font-bold text-white outline-none focus:border-purple-300" />
+              </div>
+              <button id="updatePassBtn" type="button" class="neon-btn rounded-xl px-5 py-2.5 text-xs font-extrabold text-white">
+                تحديث كلمة السر
+              </button>
+              <p id="passStatusMsg" class="min-h-[1.25rem] text-xs font-bold text-purple-200"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار عائم أنيق بدون استخدام alert() -->
+  <div id="toastBanner" class="pointer-events-none fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 translate-y-4 rounded-2xl border border-purple-300/45 bg-[#1b0b3d]/95 px-5 py-2.5 text-xs font-extrabold text-white opacity-0 shadow-haloStrong transition-all duration-300 sm:text-sm"></div>
+
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const STORAGE_KEY = "mashor_store_hasan_7e417_catalog_v1";
+    // SHA-256 الافتراضي لكلمة المرور "admin123"
+    const DEFAULT_PASSWORD_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
+
+    const FIREBASE_DEFAULTS = {
+      projectId: "hasan-7e417",
+      apiKey: "AIzaSyB2jArT0hydQZo1Jba7dBFRYbktdNgr2Xs",
+      authDomain: "hasan-7e417.firebaseapp.com",
+      storageBucket: "hasan-7e417.firebasestorage.app",
+      messagingSenderId: "640566505183",
+      appId: "1:640566505183:web:c0697e29ca4d81cfcec36a",
+      docPath: "store/config"
+    };
+
+    const CATEGORIES = [
+      "الألعاب",
+      "السوشيال ميديا",
+      "الاشتراكات المدفوعة",
+      "التطبيقات المدفوعة",
+      "تطبيقات السوشيال ميديا المدفوعة",
+      "بيع وشراء حسابات السوشيال ميديا"
+    ];
+
+    // 84 خدمة موزعة بدقة على 6 أقسام (14 + 16 + 12 + 12 + 14 + 16 = 84)
+    function createDefaultServices() {
+      return [
+        // 1) الألعاب (14 خدمة)
+        { id: "g-1", category: "الألعاب", name: "شحن 60 شدة ببجي موبايل", description: "شحن فوري ومباشر عبر الآيدي الرسمي مع ضمان الأمان الكامل.", price: "3,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن 60 شدة ببجي موبايل" },
+        { id: "g-2", category: "الألعاب", name: "شحن 325 شدة ببجي موبايل", description: "باقة 325 UC شحن سريع وآمن إلى حسابك في ببجي موبايل.", price: "17,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن 325 شدة ببجي موبايل" },
+        { id: "g-3", category: "الألعاب", name: "شحن 660 شدة ببجي موبايل", description: "باقة 660 UC مناسبة لفتح الرويال باس والفعاليات الموسمية.", price: "33,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن 660 شدة ببجي موبايل" },
+        { id: "g-4", category: "الألعاب", name: "شحن 1800 شدة ببجي موبايل", description: "باقة 1800 UC شحن مضمون وفوري بالآيدي فقط.", price: "89,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن 1800 شدة ببجي موبايل" },
+        { id: "g-5", category: "الألعاب", name: "شحن 110 جوهرة فري فاير", description: "شحن جواهر فري فاير بالآيدي بسرعة عالية وبدون كلمة سر.", price: "4,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن 110 جوهرة فري فاير" },
+        { id: "g-6", category: "الألعاب", name: "شحن 341 جوهرة فري فاير", description: "باقة 341 جوهرة فري فاير تنفيذ سريع ومباشر للآيدي.", price: "12,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن 341 جوهرة فري فاير" },
+        { id: "g-7", category: "الألعاب", name: "شحن 572 جوهرة فري فاير", description: "باقة 572 جوهرة فري فاير مع تنفيذ فوري عبر الآيدي.", price: "19,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن 572 جوهرة فري فاير" },
+        { id: "g-8", category: "الألعاب", name: "شحن 1166 جوهرة فري فاير", description: "باقة 1166 جوهرة فري فاير شحن رسمي وآمن.", price: "39,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن 1166 جوهرة فري فاير" },
+        { id: "g-9", category: "الألعاب", name: "شحن نقاط كول أوف ديوتي موبايل", description: "شحن CP كول أوف ديوتي موبايل بالآيدي أو الحساب الرسمي.", price: "18,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن نقاط كول أوف ديوتي موبايل" },
+        { id: "g-10", category: "الألعاب", name: "شحن روبوكس روبلوكس (400 Robux)", description: "شحن 400 روبوكس لحساب روبلوكس بطريقة آمنة ومضمونة.", price: "22,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن روبوكس روبلوكس (400 Robux)" },
+        { id: "g-11", category: "الألعاب", name: "شحن روبوكس روبلوكس (800 Robux)", description: "باقة 800 روبوكس تنفيذ سريع ودعم فني مستمر.", price: "42,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن روبوكس روبلوكس (800 Robux)" },
+        { id: "g-12", category: "الألعاب", name: "شحن جواهر موبايل ليجندز", description: "شحن Diamonds لعبة Mobile Legends عبر User ID و Zone ID.", price: "14,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن جواهر موبايل ليجندز" },
+        { id: "g-13", category: "الألعاب", name: "شحن عملات إي فوتبول (eFootball)", description: "شحن عملات eFootball Coins لحسابك الرسمي بسرعة وسهولة.", price: "16,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: شحن عملات إي فوتبول (eFootball)" },
+        { id: "g-14", category: "الألعاب", name: "شحن باقات ألعاب متنوعة", description: "شحن أي باقة لعبة أخرى متوفرة حسب طلبك والآيدي الخاص بك.", price: "حسب الباقة", defaultOrderMessage: "أريد طلب خدمة: شحن باقات ألعاب متنوعة" },
+
+        // 2) السوشيال ميديا (16 خدمة)
+        { id: "s-1", category: "السوشيال ميديا", name: "بوت تلغرام متكامل", description: "إنشاء وتجهيز بوت تلغرام حسب طلبك بأداء سريع ومستقر.", price: "300 ل.س Syp", defaultOrderMessage: "أريد طلب خدمة: بوت تلغرام متكامل" },
+        { id: "s-2", category: "السوشيال ميديا", name: "متابعون إنستغرام (1000 متابع)", description: "زيادة متابعين حساب إنستغرام مع تعويض حسب الباقة المختارة.", price: "9,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: متابعون إنستغرام (1000 متابع)" },
+        { id: "s-3", category: "السوشيال ميديا", name: "لايكات ومشاهدات إنستغرام", description: "تعزيز التفاعل على منشورات وريلز إنستغرام بسرعة عالية.", price: "4,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: لايكات ومشاهدات إنستغرام" },
+        { id: "s-4", category: "السوشيال ميديا", name: "متابعون تيك توك (1000 متابع)", description: "دعم حساب تيك توك بمتابعين وتنفيذ سريع للرابط.", price: "10,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: متابعون تيك توك (1000 متابع)" },
+        { id: "s-5", category: "السوشيال ميديا", name: "مشاهدات تيك توك (10,000 مشاهدة)", description: "زيادة مشاهدات مقاطع تيك توك لتعزيز الوصول والانتشار.", price: "4,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: مشاهدات تيك توك (10,000 مشاهدة)" },
+        { id: "s-6", category: "السوشيال ميديا", name: "أعضاء قنوات ومجموعات تلغرام", description: "زيادة أعضاء قنوات ومجموعات تلغرام بخيارات متنوعة.", price: "8,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: أعضاء قنوات ومجموعات تلغرام" },
+        { id: "s-7", category: "السوشيال ميديا", name: "مشاهدات منشورات تلغرام", description: "رفع عداد المشاهدات لمنشورات قنوات تلغرام بسرعة.", price: "3,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: مشاهدات منشورات تلغرام" },
+        { id: "s-8", category: "السوشيال ميديا", name: "متابعون فيسبوك للصفحات", description: "زيادة متابعي صفحات فيسبوك بشكل منظم وسريع.", price: "9,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: متابعون فيسبوك للصفحات" },
+        { id: "s-9", category: "السوشيال ميديا", name: "مشاهدات فيديوهات وريلز فيسبوك", description: "تعزيز مشاهدات مقاطع الفيديو والريلز على فيسبوك.", price: "4,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: مشاهدات فيديوهات وريلز فيسبوك" },
+        { id: "s-10", category: "السوشيال ميديا", name: "مشتركون ومشاهدات يوتيوب", description: "دعم قنوات ومقاطع يوتيوب بباقات مشتركين ومشاهدات.", price: "15,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: مشتركون ومشاهدات يوتيوب" },
+        { id: "s-11", category: "السوشيال ميديا", name: "متابعون وتفاعل منصة X (تويتر)", description: "زيادة متابعي وتفاعل حسابات منصة X حسب الرابط.", price: "11,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: متابعون وتفاعل منصة X (تويتر)" },
+        { id: "s-12", category: "السوشيال ميديا", name: "مشاهدات ستوري وتفاعل سناب شات", description: "خدمات دعم وتفاعل حسابات سناب شات حسب التوفر.", price: "12,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: مشاهدات ستوري وتفاعل سناب شات" },
+        { id: "s-13", category: "السوشيال ميديا", name: "تعليقات مخصصة لمنصات التواصل", description: "إضافة تعليقات مخصصة حسب النص الذي تحدده لمنشوراتك.", price: "7,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: تعليقات مخصصة لمنصات التواصل" },
+        { id: "s-14", category: "السوشيال ميديا", name: "حفظ ومشاركات منشورات", description: "زيادة مرات الحفظ والمشاركة لتقوية مؤشرات المنشور.", price: "5,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: حفظ ومشاركات منشورات" },
+        { id: "s-15", category: "السوشيال ميديا", name: "تصميم هوية وواجهات حسابات", description: "تجهيز صور غلاف وشعارات جذابة لحساباتك ومتجرك.", price: "18,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تصميم هوية وواجهات حسابات" },
+        { id: "s-16", category: "السوشيال ميديا", name: "إدارة ونشر محتوى أسبوعي", description: "متابعة وجدولة وتنسيق محتوى الحسابات بشكل دوري.", price: "35,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: إدارة ونشر محتوى أسبوعي" },
+
+        // 3) الاشتراكات المدفوعة (12 خدمة)
+        { id: "sub-1", category: "الاشتراكات المدفوعة", name: "اشتراك نتفليكس (Netflix) شهر", description: "اشتراك نتفليكس بجودة عالية ومشاهدة مستقرة طوال الشهر.", price: "25,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: اشتراك نتفليكس (Netflix) شهر" },
+        { id: "sub-2", category: "الاشتراكات المدفوعة", name: "اشتراك سبوتيفاي (Spotify) بريميوم", description: "استماع بدون إعلانات وتحميل الأغاني بجودة عالية.", price: "15,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: اشتراك سبوتيفاي (Spotify) بريميوم" },
+        { id: "sub-3", category: "الاشتراكات المدفوعة", name: "اشتراك يوتيوب بريميوم (YouTube)", description: "مشاهدة بدون إعلانات وتشغيل في الخلفية على أجهزتك.", price: "16,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: اشتراك يوتيوب بريميوم (YouTube)" },
+        { id: "sub-4", category: "الاشتراكات المدفوعة", name: "اشتراك شات جي بي تي بلس (ChatGPT Plus)", description: "تفعيل اشتراك ChatGPT Plus للوصول إلى الميزات المتقدمة.", price: "55,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: اشتراك شات جي بي تي بلس (ChatGPT Plus)" },
+        { id: "sub-5", category: "الاشتراكات المدفوعة", name: "اشتراك كانفا برو (Canva Pro)", description: "تفعيل كافة قوالب وأدوات التصميم الاحترافية في Canva Pro.", price: "12,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: اشتراك كانفا برو (Canva Pro)" },
+        { id: "sub-6", category: "الاشتراكات المدفوعة", name: "اشتراك تليجرام بريميوم (Telegram)", description: "تفعيل ميزات Telegram Premium الحصرية لحسابك.", price: "20,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: اشتراك تليجرام بريميوم (Telegram)" },
+        { id: "sub-7", category: "الاشتراكات المدفوعة", name: "اشتراك ديسكورد نيترو (Discord Nitro)", description: "تفعيل مزايا Discord Nitro للرفع العالي والرموز المخصصة.", price: "24,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: اشتراك ديسكورد نيترو (Discord Nitro)" },
+        { id: "sub-8", category: "الاشتراكات المدفوعة", name: "اشتراك شاهد VIP (Shahid VIP)", description: "متابعة المسلسلات والأفلام والعروض الحصرية على شاهد.", price: "22,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: اشتراك شاهد VIP (Shahid VIP)" },
+        { id: "sub-9", category: "الاشتراكات المدفوعة", name: "اشتراك أوسن بلس (OSN+)", description: "اشتراك منصة OSN+ لمشاهدة الأفلام والمسلسلات العالمية.", price: "23,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: اشتراك أوسن بلس (OSN+)" },
+        { id: "sub-10", category: "الاشتراكات المدفوعة", name: "اشتراك سحابي (iCloud / Google One)", description: "توسيع مساحة التخزين السحابي لملفاتك وصورك بأمان.", price: "14,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: اشتراك سحابي (iCloud / Google One)" },
+        { id: "sub-11", category: "الاشتراكات المدفوعة", name: "اشتراك إكس بوكس / بلايستيشن بلس", description: "بطاقات واشتراكات ألعاب الكونسول حسب المنطقة المطلوبة.", price: "حسب الباقة", defaultOrderMessage: "أريد طلب خدمة: اشتراك إكس بوكس / بلايستيشن بلس" },
+        { id: "sub-12", category: "الاشتراكات المدفوعة", name: "اشتراك أدوات ذكاء اصطناعي متنوعة", description: "تفعيل اشتراكات أدوات الكتابة والتوليد الرقمي حسب التوفر.", price: "28,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: اشتراك أدوات ذكاء اصطناعي متنوعة" },
+
+        // 4) التطبيقات المدفوعة (12 خدمة)
+        { id: "app-1", category: "التطبيقات المدفوعة", name: "كاب كات برو (CapCut Pro)", description: "تفعيل ميزات المونتاج والذكاء الاصطناعي في تطبيق CapCut.", price: "15,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: كاب كات برو (CapCut Pro)" },
+        { id: "app-2", category: "التطبيقات المدفوعة", name: "تطبيق مونتاج فيديو احترافي للموبايل", description: "تفعيل أدوات التصدير العالي والفلاتر المتقدمة لتحرير الفيديو.", price: "13,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق مونتاج فيديو احترافي للموبايل" },
+        { id: "app-3", category: "التطبيقات المدفوعة", name: "تطبيق تعديل الصور والفلاتر (Lightroom / Remini)", description: "تفعيل ميزات تحسين الصور والمعالجة اللونية الاحترافية.", price: "12,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق تعديل الصور والفلاتر (Lightroom / Remini)" },
+        { id: "app-4", category: "التطبيقات المدفوعة", name: "تفعيل شهادة آيفون / متجر تطبيقات", description: "تثبيت وتفعيل التطبيقات والأدوات على أجهزة iOS بسهولة.", price: "25,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تفعيل شهادة آيفون / متجر تطبيقات" },
+        { id: "app-5", category: "التطبيقات المدفوعة", name: "تطبيق VPN سريع وآمن", description: "اشتراك وتفعيل تطبيق اتصال آمن ومستقر للأجهزة.", price: "14,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق VPN سريع وآمن" },
+        { id: "app-6", category: "التطبيقات المدفوعة", name: "حزمة تطبيقات أوفيس والمستندات", description: "تفعيل تحرير الملفات والعروض وجداول البيانات بكامل المزايا.", price: "16,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: حزمة تطبيقات أوفيس والمستندات" },
+        { id: "app-7", category: "التطبيقات المدفوعة", name: "تطبيق ماسح ضوئي وملفات PDF برو", description: "تحويل ومسح المستندات وتحرير ملفات PDF بدون قيود.", price: "10,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق ماسح ضوئي وملفات PDF برو" },
+        { id: "app-8", category: "التطبيقات المدفوعة", name: "تطبيق تعلم اللغات والمهارات بريميوم", description: "فتح الدروس والتمارين الكاملة في تطبيقات التعليم.", price: "15,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق تعلم اللغات والمهارات بريميوم" },
+        { id: "app-9", category: "التطبيقات المدفوعة", name: "تطبيق إدارة المهام والتذكيرات بريميوم", description: "تنظيم المشاريع والمواعيد اليومية مع مزامنة متقدمة.", price: "9,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق إدارة المهام والتذكيرات بريميوم" },
+        { id: "app-10", category: "التطبيقات المدفوعة", name: "تطبيق تصميم الشعارات والمنشورات", description: "إنشاء تصاميم جاهزة للمتاجر والحملات بسرعة.", price: "11,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق تصميم الشعارات والمنشورات" },
+        { id: "app-11", category: "التطبيقات المدفوعة", name: "تطبيقات أندرويد مدفوعة رسمية", description: "توفير وتفعيل تطبيقات مدفوعة مختارة لنظام أندرويد.", price: "حسب التطبيق", defaultOrderMessage: "أريد طلب خدمة: تطبيقات أندرويد مدفوعة رسمية" },
+        { id: "app-12", category: "التطبيقات المدفوعة", name: "تفعيل أدوات صوتية وموسيقية", description: "تفعيل ميزات التسجيل والهندسة الصوتية على الهاتف.", price: "12,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: تفعيل أدوات صوتية وموسيقية" },
+
+        // 5) تطبيقات السوشيال ميديا المدفوعة (14 خدمة)
+        { id: "sa-1", category: "تطبيقات السوشيال ميديا المدفوعة", name: "أداة جدولة منشورات إنستغرام وفيسبوك", description: "جدولة المنشورات والريلز تلقائياً في الأوقات المناسبة.", price: "14,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: أداة جدولة منشورات إنستغرام وفيسبوك" },
+        { id: "sa-2", category: "تطبيقات السوشيال ميديا المدفوعة", name: "تطبيق تحليلات وإحصائيات الحسابات", description: "متابعة نمو الحسابات وأداء المنشورات بتقارير واضحة.", price: "13,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق تحليلات وإحصائيات الحسابات" },
+        { id: "sa-3", category: "تطبيقات السوشيال ميديا المدفوعة", name: "أداة الرد التلقائي على الرسائل", description: "تفعيل ردود تلقائية سريعة لرسائل العملاء والاستفسارات.", price: "16,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: أداة الرد التلقائي على الرسائل" },
+        { id: "sa-4", category: "تطبيقات السوشيال ميديا المدفوعة", name: "تطبيق تصميم ستوري وقوالب سوشيال", description: "قوالب جاهزة لستوري إنستغرام وسناب شات وتيك توك.", price: "11,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق تصميم ستوري وقوالب سوشيال" },
+        { id: "sa-5", category: "تطبيقات السوشيال ميديا المدفوعة", name: "أداة استخراج وإدارة الكلمات المفتاحية", description: "تحسين الوصول للجمهور المستهدف على منصات التواصل.", price: "12,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: أداة استخراج وإدارة الكلمات المفتاحية" },
+        { id: "sa-6", category: "تطبيقات السوشيال ميديا المدفوعة", name: "تطبيق مونتاج سريع لمقاطع تيك توك والريلز", description: "قوالب انتقالات ومؤثرات مخصصة لمقاطع الفيديو القصيرة.", price: "12,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق مونتاج سريع لمقاطع تيك توك والريلز" },
+        { id: "sa-7", category: "تطبيقات السوشيال ميديا المدفوعة", name: "أداة إدارة حسابات متعددة في مكان واحد", description: "التنقل وإدارة أكثر من حساب بسهولة وأمان.", price: "15,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: أداة إدارة حسابات متعددة في مكان واحد" },
+        { id: "sa-8", category: "تطبيقات السوشيال ميديا المدفوعة", name: "تطبيق إضافة ترجمة وعناوين تلقائية للفيديو", description: "إضافة نصوص وعناوين جذابة لمقاطع السوشيال ميديا.", price: "13,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق إضافة ترجمة وعناوين تلقائية للفيديو" },
+        { id: "sa-9", category: "تطبيقات السوشيال ميديا المدفوعة", name: "أداة تصميم أغلفة قنوات ويوتيوب وتلغرام", description: "تجهيز أغلفة متناسقة واحترافية للقنوات والحسابات.", price: "10,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: أداة تصميم أغلفة قنوات ويوتيوب وتلغرام" },
+        { id: "sa-10", category: "تطبيقات السوشيال ميديا المدفوعة", name: "تطبيق تنظيم الروابط وصفحة البايو", description: "إنشاء صفحة روابط منظمة لحساباتك على السوشيال ميديا.", price: "9,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق تنظيم الروابط وصفحة البايو" },
+        { id: "sa-11", category: "تطبيقات السوشيال ميديا المدفوعة", name: "أداة فحص جودة الصور قبل النشر", description: "ضبط أبعاد وجودة الصور لتظهر بأفضل وضوح.", price: "8,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: أداة فحص جودة الصور قبل النشر" },
+        { id: "sa-12", category: "تطبيقات السوشيال ميديا المدفوعة", name: "تطبيق متابعة الحملات الإعلانية للموبايل", description: "متابعة نتائج الحملات وإدارتها من الهاتف بسهولة.", price: "17,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تطبيق متابعة الحملات الإعلانية للموبايل" },
+        { id: "sa-13", category: "تطبيقات السوشيال ميديا المدفوعة", name: "أداة أرشفة وتنظيم المحتوى الرقمي", description: "حفظ الأفكار والملفات والوسائط في مكتبة مرتبة.", price: "9,500 ل.س", defaultOrderMessage: "أريد طلب خدمة: أداة أرشفة وتنظيم المحتوى الرقمي" },
+        { id: "sa-14", category: "تطبيقات السوشيال ميديا المدفوعة", name: "باقة تطبيقات صناع المحتوى الشاملة", description: "مجموعة أدوات متكاملة لصناع المحتوى وإدارة الصفحات.", price: "29,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: باقة تطبيقات صناع المحتوى الشاملة" },
+
+        // 6) بيع وشراء حسابات السوشيال ميديا (16 خدمة)
+        { id: "acc-1", category: "بيع وشراء حسابات السوشيال ميديا", name: "شراء حساب إنستغرام جاهز (1K - 5K)", description: "توفير حساب إنستغرام جاهز مع تسليم كامل بيانات الدخول.", price: "حسب التوفر", defaultOrderMessage: "أريد طلب خدمة: شراء حساب إنستغرام جاهز (1K - 5K)" },
+        { id: "acc-2", category: "بيع وشراء حسابات السوشيال ميديا", name: "شراء حساب إنستغرام متفاعل (10K+)", description: "حساب إنستغرام بمستوى متابعين أعلى حسب الطلب والتوفر.", price: "حسب التوفر", defaultOrderMessage: "أريد طلب خدمة: شراء حساب إنستغرام متفاعل (10K+)" },
+        { id: "acc-3", category: "بيع وشراء حسابات السوشيال ميديا", name: "بيع حساب إنستغرام عبر المتجر", description: "عرض وتقييم حسابك على إنستغرام للبيع وفق الشروط المتفق عليها.", price: "تواصل للتقييم", defaultOrderMessage: "أريد طلب خدمة: بيع حساب إنستغرام عبر المتجر" },
+        { id: "acc-4", category: "بيع وشراء حسابات السوشيال ميديا", name: "شراء حساب تيك توك جاهز", description: "حسابات تيك توك جاهزة مع نقل الملكية الكاملة.", price: "حسب التوفر", defaultOrderMessage: "أريد طلب خدمة: شراء حساب تيك توك جاهز" },
+        { id: "acc-5", category: "بيع وشراء حسابات السوشيال ميديا", name: "بيع حساب تيك توك عبر المتجر", description: "تقديم حساب تيك توك للبيع وفحص تفاصيله قبل الاتفاق.", price: "تواصل للتقييم", defaultOrderMessage: "أريد طلب خدمة: بيع حساب تيك توك عبر المتجر" },
+        { id: "acc-6", category: "بيع وشراء حسابات السوشيال ميديا", name: "شراء قناة أو مجموعة تلغرام جاهزة", description: "قنوات ومجموعات تلغرام متوفرة حسب العدد والنشاط.", price: "حسب التوفر", defaultOrderMessage: "أريد طلب خدمة: شراء قناة أو مجموعة تلغرام جاهزة" },
+        { id: "acc-7", category: "بيع وشراء حسابات السوشيال ميديا", name: "بيع قناة أو مجموعة تلغرام", description: "عرض قناة أو مجموعة تلغرام للبيع مع ضمان تسليم منظم.", price: "تواصل للتقييم", defaultOrderMessage: "أريد طلب خدمة: بيع قناة أو مجموعة تلغرام" },
+        { id: "acc-8", category: "بيع وشراء حسابات السوشيال ميديا", name: "شراء صفحة فيسبوك جاهزة", description: "صفحات فيسبوك متاحة للبيع حسب الفئة وعدد المتابعين.", price: "حسب التوفر", defaultOrderMessage: "أريد طلب خدمة: شراء صفحة فيسبوك جاهزة" },
+        { id: "acc-9", category: "بيع وشراء حسابات السوشيال ميديا", name: "بيع صفحة فيسبوك عبر المتجر", description: "طلب بيع صفحة فيسبوك وتنسيق الصفقة بشكل آمن.", price: "تواصل للتقييم", defaultOrderMessage: "أريد طلب خدمة: بيع صفحة فيسبوك عبر المتجر" },
+        { id: "acc-10", category: "بيع وشراء حسابات السوشيال ميديا", name: "شراء قناة يوتيوب جاهزة", description: "قنوات يوتيوب متاحة حسب المواصفات المتوفرة حالياً.", price: "حسب التوفر", defaultOrderMessage: "أريد طلب خدمة: شراء قناة يوتيوب جاهزة" },
+        { id: "acc-11", category: "بيع وشراء حسابات السوشيال ميديا", name: "بيع قناة يوتيوب عبر المتجر", description: "عرض قناة يوتيوب للبيع بعد مراجعة بياناتها الأساسية.", price: "تواصل للتقييم", defaultOrderMessage: "أريد طلب خدمة: بيع قناة يوتيوب عبر المتجر" },
+        { id: "acc-12", category: "بيع وشراء حسابات السوشيال ميديا", name: "شراء حساب منصة X (تويتر) جاهز", description: "حسابات منصة X متوفرة حسب الطلب والتوفر الحالي.", price: "حسب التوفر", defaultOrderMessage: "أريد طلب خدمة: شراء حساب منصة X (تويتر) جاهز" },
+        { id: "acc-13", category: "بيع وشراء حسابات السوشيال ميديا", name: "بيع حساب منصة X (تويتر)", description: "تقديم حساب X للبيع والتواصل لتحديد التفاصيل.", price: "تواصل للتقييم", defaultOrderMessage: "أريد طلب خدمة: بيع حساب منصة X (تويتر)" },
+        { id: "acc-14", category: "بيع وشراء حسابات السوشيال ميديا", name: "شراء حساب سناب شات جاهز", description: "حسابات سناب شات حسب التوفر وتسليم بيانات الحساب.", price: "حسب التوفر", defaultOrderMessage: "أريد طلب خدمة: شراء حساب سناب شات جاهز" },
+        { id: "acc-15", category: "بيع وشراء حسابات السوشيال ميديا", name: "وساطة آمنة لبيع وشراء الحسابات", description: "تنسيق وتنظيم عملية نقل ملكية الحسابات بين الطرفين.", price: "حسب الاتفاق", defaultOrderMessage: "أريد طلب خدمة: وساطة آمنة لبيع وشراء الحسابات" },
+        { id: "acc-16", category: "بيع وشراء حسابات السوشيال ميديا", name: "تأمين وتغيير بيانات الحساب بعد الشراء", description: "إرشاد ومساعدة لتأمين البريد والرقم وتفعيل الحماية.", price: "5,000 ل.س", defaultOrderMessage: "أريد طلب خدمة: تأمين وتغيير بيانات الحساب بعد الشراء" }
+      ];
+    }
+
+    function createDefaultState() {
+      return {
+        title: "متجر مشهوور | Mashor Store",
+        subtitle: "شحن ألعاب • سوشيال ميديا • اشتراكات • تطبيقات مدفوعة • بيع وشراء حسابات",
+        brandLogo: "M",
+        heroHeadline: "اطلب خدمتك أو اشتراكك فوراً عبر واتساب",
+        phone: "963942282943",
+        copyright: "© متجر مشهوور | Mashor Store — جميع الحقوق محفوظة",
+        adminPasswordHash: DEFAULT_PASSWORD_HASH,
+        firebase: { ...FIREBASE_DEFAULTS },
+        socials: [
+          { label: "تيليجرام", url: "https://t.me/" },
+          { label: "واتساب", url: "https://wa.me/963942282943" },
+          { label: "إنستغرام", url: "https://instagram.com/" }
+        ],
+        services: createDefaultServices()
+      };
+    }
+
+    let state = loadLocalState();
+    let activeCategory = "الكل";
+    let searchQuery = "";
+    let isAdminAuthenticated = false;
+    let editingServiceId = null;
+    let selectedServiceForOrder = null;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.services) && parsed.services.length > 0) {
+            const base = createDefaultState();
+            return {
+              ...base,
+              ...parsed,
+              firebase: {
+                ...FIREBASE_DEFAULTS,
+                ...(parsed.firebase || {})
+              },
+              services: parsed.services.map(item => ({
+                ...item,
+                defaultOrderMessage: item.defaultOrderMessage || `أريد طلب خدمة: ${item.name}`
+              }))
+            };
+          }
+        }
+      } catch (_) {}
+      return createDefaultState();
+    }
+
+    function saveLocalState() {
+      try {
+        // حفظ الكتالوج والإعدادات فقط دون تخزين أي بيانات زوار أو جلسات
+        const cleanSnapshot = {
+          title: state.title,
+          subtitle: state.subtitle,
+          brandLogo: state.brandLogo,
+          heroHeadline: state.heroHeadline,
+          phone: state.phone,
+          copyright: state.copyright,
+          adminPasswordHash: state.adminPasswordHash,
+          firebase: { ...state.firebase },
+          socials: state.socials,
+          services: state.services
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanSnapshot));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-4");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-4");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function showPublicNotice(msg) {
+      const bar = document.getElementById("publicNoticeBar");
+      bar.textContent = msg;
+      bar.classList.remove("hidden");
+    }
+
+    function logAdminSync(message, type = "info") {
+      const box = document.getElementById("adminSyncLogBox");
+      if (!box) return;
+      const now = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const line = document.createElement("div");
+      line.className = type === "ok" ? "text-emerald-400" : type === "err" ? "text-rose-400" : "text-purple-200";
+      line.textContent = `[${now}] ${message}`;
+      box.prepend(line);
+    }
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function getFirestoreDocRef() {
+      const fb = state.firebase || FIREBASE_DEFAULTS;
+      const pid = (fb.projectId || FIREBASE_DEFAULTS.projectId).trim() || FIREBASE_DEFAULTS.projectId;
+      const appName = `mashor_app_${pid}`;
+      const existingApp = getApps().find(a => a.name === appName);
+      const appInstance = existingApp || initializeApp({
+        apiKey: (fb.apiKey || FIREBASE_DEFAULTS.apiKey).trim(),
+        authDomain: (fb.authDomain || `${pid}.firebaseapp.com`).trim(),
+        projectId: pid,
+        storageBucket: (fb.storageBucket || `${pid}.firebasestorage.app`).trim(),
+        messagingSenderId: (fb.messagingSenderId || FIREBASE_DEFAULTS.messagingSenderId).trim(),
+        appId: (fb.appId || FIREBASE_DEFAULTS.appId).trim()
+      }, appName);
+
+      const db = getFirestore(appInstance);
+      const rawPath = (fb.docPath || FIREBASE_DEFAULTS.docPath).trim() || FIREBASE_DEFAULTS.docPath;
+      const parts = rawPath.split("/").filter(Boolean);
+      const col = parts[0] || "store";
+      const docId = parts[1] || "config";
+      return doc(db, col, docId);
+    }
+
+    // عملية جلب يدوية فقط (GET)
+    async function manualGetFromFirestore() {
+      try {
+        const ref = getFirestoreDocRef();
+        logAdminSync(`GET — جاري الجلب من ${state.firebase.projectId} / ${ref.path}...`);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const remote = snap.data() || {};
+          const nextServices = Array.isArray(remote.services) && remote.services.length > 0
+            ? remote.services.map(item => ({
+                ...item,
+                defaultOrderMessage: item.defaultOrderMessage || `أريد طلب خدمة: ${item.name}`
+              }))
+            : state.services;
+
+          state = {
+            ...state,
+            title: remote.title || state.title,
+            subtitle: remote.subtitle || state.subtitle,
+            brandLogo: remote.brandLogo || state.brandLogo,
+            heroHeadline: remote.heroHeadline || state.heroHeadline,
+            phone: remote.phone || state.phone,
+            copyright: remote.copyright || state.copyright,
+            adminPasswordHash: remote.adminPasswordHash || state.adminPasswordHash,
+            socials: Array.isArray(remote.socials) && remote.socials.length > 0 ? remote.socials : state.socials,
+            services: nextServices
+          };
+
+          saveLocalState();
+          renderStorefront();
+          populateAdminForms();
+          logAdminSync(`GET 200 OK — تم جلب ${state.services.length} خدمة بنجاح.`, "ok");
+          showToast("تم جلب البيانات بنجاح");
+          showPublicNotice("تم تحديث قائمة الخدمات بنجاح.");
+        } else {
+          logAdminSync(`GET — المستند ${ref.path} غير موجود بعد في المشروع ${state.firebase.projectId}.`, "info");
+          showToast("المستند غير موجود بعد");
+          showPublicNotice("لا توجد بيانات مرفوعة بعد في المستند المحدد.");
+        }
+      } catch (err) {
+        const code = err?.code || "error";
+        logAdminSync(`GET ERROR (${code}) — ${err?.message || "تعذر الجلب"}`, "err");
+        showToast("تعذر الجلب، راجع سجل الأدمن");
+        showPublicNotice("تعذر تحديث البيانات حالياً.");
+      }
+    }
+
+    // عملية رفع يدوية فقط (PUT)
+    async function manualPutToFirestore() {
+      saveLocalState();
+      try {
+        const ref = getFirestoreDocRef();
+        logAdminSync(`PUT — جاري الرفع إلى ${state.firebase.projectId} / ${ref.path}...`);
+        const payload = {
+          title: state.title,
+          subtitle: state.subtitle,
+          brandLogo: state.brandLogo,
+          heroHeadline: state.heroHeadline,
+          phone: state.phone,
+          copyright: state.copyright,
+          adminPasswordHash: state.adminPasswordHash,
+          socials: state.socials,
+          services: state.services
+        };
+        await setDoc(ref, payload, { merge: true });
+        logAdminSync(`PUT 200 OK — تم رفع ${state.services.length} خدمة إلى ${ref.path}.`, "ok");
+        showToast("تم رفع البيانات بنجاح");
+      } catch (err) {
+        const code = err?.code || "error";
+        logAdminSync(`PUT ERROR (${code}) — ${err?.message || "تعذر الرفع"}`, "err");
+        showToast("تعذر الرفع، راجع سجل الأدمن");
+      }
+    }
+
+    function getCleanPhone() {
+      const digits = (state.phone || "963942282943").replace(/\D/g, "");
+      return digits || "963942282943";
+    }
+
+    function buildWhatsAppUrl(messageText) {
+      const phoneDigits = getCleanPhone();
+      return `https://wa.me/${phoneDigits}?text=${encodeURIComponent(messageText)}`;
+    }
+
+    function buildOrderMessage(service, userIdVal, notesVal) {
+      const baseLine = service.defaultOrderMessage || `أريد طلب خدمة: ${service.name}`;
+      const lines = [
+        baseLine,
+        `القسم: ${service.category}`,
+        `السعر: ${service.price}`
+      ];
+      if (userIdVal && userIdVal.trim()) {
+        lines.push(`الآيدي / الحساب: ${userIdVal.trim()}`);
+      }
+      if (notesVal && notesVal.trim()) {
+        lines.push(`ملاحظات: ${notesVal.trim()}`);
+      }
+      return lines.join("\n");
+    }
+
+    function openOrderModal(service) {
+      selectedServiceForOrder = service;
+      document.getElementById("orderModalCategory").textContent = service.category;
+      document.getElementById("orderModalTitle").textContent = service.name;
+      document.getElementById("orderModalPrice").textContent = `السعر: ${service.price}`;
+      document.getElementById("orderIdInput").value = "";
+      document.getElementById("orderNotesInput").value = "";
+      updateOrderPreview();
+
+      const modal = document.getElementById("orderModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("orderIdInput").focus();
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById("orderModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      selectedServiceForOrder = null;
+    }
+
+    function updateOrderPreview() {
+      if (!selectedServiceForOrder) return;
+      const idVal = document.getElementById("orderIdInput").value;
+      const notesVal = document.getElementById("orderNotesInput").value;
+      const msg = buildOrderMessage(selectedServiceForOrder, idVal, notesVal);
+      document.getElementById("orderPreviewText").textContent = msg;
+      document.getElementById("sendWhatsappLinkBtn").href = buildWhatsAppUrl(msg);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg || "تم النسخ بنجاح");
+      } catch (_) {
+        showToast("تعذر النسخ");
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function renderCategoryTabs() {
+      const tabsWrap = document.getElementById("categoryTabs");
+      tabsWrap.innerHTML = "";
+
+      const allCount = state.services.length;
+      const items = ["الكل", ...CATEGORIES];
+
+      items.forEach(cat => {
+        const count = cat === "الكل" ? allCount : state.services.filter(s => s.category === cat).length;
+        const isActive = activeCategory === cat;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isActive
+          ? "neon-btn shrink-0 rounded-2xl px-4 py-2 text-xs font-extrabold text-white"
+          : "shrink-0 rounded-2xl border border-purple-400/25 bg-[#120728]/85 px-4 py-2 text-xs font-bold text-purple-200 transition hover:border-purple-300/60 hover:text-white";
+        btn.textContent = `${cat} (${count})`;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderCategoryTabs();
+          renderServicesGrid();
+        });
+        tabsWrap.appendChild(btn);
+      });
+    }
+
+    function renderServicesGrid() {
+      const container = document.getElementById("storefrontContainer");
+      container.innerHTML = "";
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = state.services.filter(srv => {
+        const matchCat = activeCategory === "الكل" || srv.category === activeCategory;
+        const matchSearch = !q ||
+          (srv.name || "").toLowerCase().includes(q) ||
+          (srv.description || "").toLowerCase().includes(q) ||
+          (srv.category || "").toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="glass-panel rounded-3xl p-8 text-center">
+            <p class="text-base font-extrabold text-white">لا توجد خدمات مطابقة لبحثك حالياً</p>
+            <p class="mt-1 text-xs font-bold text-purple-200/75">جرّب كلمة بحث أخرى أو اختر قسم "الكل".</p>
+          </div>
+        `;
+        return;
+      }
+
+      const categoriesToShow = activeCategory === "الكل" ? CATEGORIES : [activeCategory];
+
+      categoriesToShow.forEach(catName => {
+        const catServices = filtered.filter(s => s.category === catName);
+        if (catServices.length === 0) return;
+
+        const section = document.createElement("section");
+        section.className = "space-y-3.5";
+
+        const headerRow = document.createElement("div");
+        headerRow.className = "flex items-center justify-between px-1";
+        headerRow.innerHTML = `
+          <h3 class="text-lg font-black text-white drop-shadow-[0_0_12px_rgba(168,85,247,0.45)] sm:text-xl">${catName}</h3>
+          <span class="rounded-full border border-purple-400/35 bg-purple-500/15 px-3 py-1 text-xs font-extrabold text-purple-200">${catServices.length} خدمات</span>
+        `;
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3";
+
+        catServices.forEach(srv => {
+          const card = document.createElement("article");
+          card.className = "service-card flex cursor-pointer flex-col justify-between rounded-3xl p-4 sm:p-5";
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-block rounded-full border border-purple-400/30 bg-purple-500/15 px-3 py-0.5 text-[11px] font-extrabold text-purple-200">${srv.category}</span>
+                <span class="text-xs font-black text-purple-300">${srv.price}</span>
+              </div>
+              <h4 class="mt-2.5 text-base font-black text-white sm:text-lg">${srv.name}</h4>
+              <p class="mt-1.5 text-xs font-bold leading-relaxed text-purple-200/80">${srv.description}</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2 border-t border-purple-400/15 pt-3">
+              <span class="text-[11px] font-bold text-purple-300/80">تحديد الآيدي والملاحظات</span>
+              <button type="button" class="order-now-btn neon-btn inline-flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-extrabold text-white">
+                <span>اطلب الآن</span>
+              </button>
+            </div>
+          `;
+
+          card.addEventListener("click", () => openOrderModal(srv));
+          const btn = card.querySelector(".order-now-btn");
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openOrderModal(srv);
+          });
+
+          grid.appendChild(card);
+        });
+
+        section.appendChild(headerRow);
+        section.appendChild(grid);
+        container.appendChild(section);
+      });
+    }
+
+    function renderFooterSocials() {
+      const box = document.getElementById("socialLinksBox");
+      box.innerHTML = "";
+      (state.socials || []).forEach(soc => {
+        if (!soc.label || !soc.url) return;
+        const a = document.createElement("a");
+        a.href = soc.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "rounded-2xl border border-purple-400/30 bg-purple-950/60 px-4 py-2 text-xs font-extrabold text-purple-100 transition hover:border-purple-300/70 hover:bg-purple-800/40";
+        a.textContent = soc.label;
+        box.appendChild(a);
+      });
+    }
+
+    function renderStorefront() {
+      document.title = state.title || "متجر مشهوور | Mashor Store";
+      document.getElementById("storeTitleEl").textContent = state.title || "متجر مشهوور | Mashor Store";
+      document.getElementById("storeSubtitleEl").textContent = state.subtitle || "";
+      document.getElementById("brandLogoBadge").textContent = state.brandLogo || "M";
+      document.getElementById("heroHeadlineEl").textContent = state.heroHeadline || "اطلب خدمتك أو اشتراكك فوراً عبر واتساب";
+      document.getElementById("copyrightEl").textContent = state.copyright || "© متجر مشهوور | Mashor Store";
+      document.getElementById("directWhatsappBtn").href = buildWhatsAppUrl("مرحباً متجر مشهوور، أود الاستفسار وطلب خدمة.");
+
+      renderCategoryTabs();
+      renderServicesGrid();
+      renderFooterSocials();
+    }
+
+    function populateCategorySelect() {
+      const sel = document.getElementById("srvCatInput");
+      sel.innerHTML = "";
+      CATEGORIES.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        sel.appendChild(opt);
+      });
+    }
+
+    function populateAdminForms() {
+      const fb = state.firebase || FIREBASE_DEFAULTS;
+      document.getElementById("fsProjectIdInput").value = fb.projectId || FIREBASE_DEFAULTS.projectId;
+      document.getElementById("fsAppIdInput").value = fb.appId || FIREBASE_DEFAULTS.appId;
+      document.getElementById("fsApiKeyInput").value = fb.apiKey || FIREBASE_DEFAULTS.apiKey;
+      document.getElementById("fsAuthDomainInput").value = fb.authDomain || FIREBASE_DEFAULTS.authDomain;
+      document.getElementById("fsStorageBucketInput").value = fb.storageBucket || FIREBASE_DEFAULTS.storageBucket;
+      document.getElementById("fsSenderIdInput").value = fb.messagingSenderId || FIREBASE_DEFAULTS.messagingSenderId;
+      document.getElementById("fsDocPathInput").value = fb.docPath || FIREBASE_DEFAULTS.docPath;
+
+      document.getElementById("editStoreName").value = state.title || "";
+      document.getElementById("editBrandLogo").value = state.brandLogo || "M";
+      document.getElementById("editWhatsappPhone").value = state.phone || "";
+      document.getElementById("editCopyright").value = state.copyright || "";
+      document.getElementById("editStoreSubtitle").value = state.subtitle || "";
+      document.getElementById("editHeroHeadline").value = state.heroHeadline || "";
+
+      const tg = (state.socials || []).find(s => s.label.includes("تيليجرام") || s.url.includes("t.me"));
+      const ig = (state.socials || []).find(s => s.label.includes("إنستغرام") || s.url.includes("instagram"));
+      document.getElementById("editTelegramUrl").value = tg ? tg.url : "https://t.me/";
+      document.getElementById("editInstagramUrl").value = ig ? ig.url : "https://instagram.com/";
+
+      renderAdminServicesList();
+    }
+
+    function resetServiceForm() {
+      editingServiceId = null;
+      document.getElementById("serviceFormHeading").textContent = "إضافة خدمة جديدة";
+      document.getElementById("srvNameInput").value = "";
+      document.getElementById("srvCatInput").value = CATEGORIES[0];
+      document.getElementById("srvPriceInput").value = "";
+      document.getElementById("srvDescInput").value = "";
+    }
+
+    function renderAdminServicesList() {
+      const listEl = document.getElementById("adminServicesList");
+      const q = (document.getElementById("adminServiceSearch")?.value || "").trim().toLowerCase();
+      const filtered = state.services.filter(s =>
+        !q ||
+        (s.name || "").toLowerCase().includes(q) ||
+        (s.category || "").toLowerCase().includes(q) ||
+        (s.price || "").toLowerCase().includes(q)
+      );
+
+      document.getElementById("adminServicesCount").textContent = String(filtered.length);
+      listEl.innerHTML = "";
+
+      filtered.forEach(srv => {
+        const row = document.createElement("div");
+        row.className = "flex flex-col justify-between gap-2 rounded-2xl border border-purple-400/25 bg-[#090418] p-3 sm:flex-row sm:items-center";
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="truncate text-xs font-black text-white sm:text-sm">${srv.name}</p>
+            <p class="text-[11px] font-bold text-purple-300/80">${srv.category} • ${srv.price}</p>
+          </div>
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="button" class="edit-srv-btn rounded-xl border border-purple-400/35 bg-purple-600/25 px-3 py-1.5 text-xs font-extrabold text-purple-100 hover:bg-purple-600/40">
+              تعديل
+            </button>
+            <button type="button" class="del-srv-btn rounded-xl border border-rose-400/35 bg-rose-600/20 px-3 py-1.5 text-xs font-extrabold text-rose-200 hover:bg-rose-600/35">
+              حذف
+            </button>
+          </div>
+        `;
+
+        row.querySelector(".edit-srv-btn").addEventListener("click", () => {
+          editingServiceId = srv.id;
+          document.getElementById("serviceFormHeading").textContent = `تعديل الخدمة: ${srv.name}`;
+          document.getElementById("srvNameInput").value = srv.name;
+          document.getElementById("srvCatInput").value = srv.category;
+          document.getElementById("srvPriceInput").value = srv.price;
+          document.getElementById("srvDescInput").value = srv.description;
+          document.getElementById("srvNameInput").focus();
+        });
+
+        row.querySelector(".del-srv-btn").addEventListener("click", () => {
+          state.services = state.services.filter(item => item.id !== srv.id);
+          saveLocalState();
+          renderStorefront();
+          renderAdminServicesList();
+          logAdminSync(`تم حذف الخدمة (${srv.name}) محلياً. استخدم "رفع PUT" للمزامنة عند الحاجة.`, "info");
+          showToast("تم حذف الخدمة");
+        });
+
+        listEl.appendChild(row);
+      });
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById("adminModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      if (isAdminAuthenticated) {
+        document.getElementById("adminLoginGate").classList.add("hidden");
+        document.getElementById("adminDashboardContent").classList.remove("hidden");
+        populateAdminForms();
+      } else {
+        document.getElementById("adminLoginGate").classList.remove("hidden");
+        document.getElementById("adminDashboardContent").classList.add("hidden");
+        document.getElementById("adminLoginError").textContent = "";
+        document.getElementById("adminPasswordInput").value = "";
+        document.getElementById("adminPasswordInput").focus();
+      }
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById("adminModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // ربط الأحداث
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value || "";
+      renderServicesGrid();
+    });
+
+    document.getElementById("showAllCategoriesBtn").addEventListener("click", () => {
+      activeCategory = "الكل";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      renderCategoryTabs();
+      renderServicesGrid();
+    });
+
+    document.getElementById("headerGetBtn").addEventListener("click", manualGetFromFirestore);
+
+    // أحداث نافذة الطلب
+    document.getElementById("closeOrderModalBtn").addEventListener("click", closeOrderModal);
+    document.getElementById("cancelOrderBtn").addEventListener("click", closeOrderModal);
+    document.getElementById("orderIdInput").addEventListener("input", updateOrderPreview);
+    document.getElementById("orderNotesInput").addEventListener("input", updateOrderPreview);
+    document.getElementById("copyOrderMsgBtn").addEventListener("click", () => {
+      const text = document.getElementById("orderPreviewText").textContent || "";
+      copyTextFallback(text, "تم نسخ رسالة الطلب");
+    });
+
+    // أحداث لوحة الأدمن
+    document.getElementById("openAdminBtn").addEventListener("click", openAdminModal);
+    document.getElementById("closeAdminModalBtn").addEventListener("click", closeAdminModal);
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inputPass = document.getElementById("adminPasswordInput").value || "";
+      const hash = await sha256Hex(inputPass);
+      const expected = state.adminPasswordHash || DEFAULT_PASSWORD_HASH;
+      if (hash === expected) {
+        isAdminAuthenticated = true;
+        document.getElementById("adminLoginError").textContent = "";
+        document.getElementById("adminLoginGate").classList.add("hidden");
+        document.getElementById("adminDashboardContent").classList.remove("hidden");
+        populateAdminForms();
+        logAdminSync("تم فتح لوحة التحكم بنجاح.", "ok");
+      } else {
+        document.getElementById("adminLoginError").textContent = "كلمة السر غير صحيحة.";
+      }
+    });
+
+    document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetTab = btn.getAttribute("data-admin-tab");
+        document.querySelectorAll(".admin-tab-btn").forEach(b => {
+          b.className = "admin-tab-btn shrink-0 rounded-2xl border border-purple-400/30 bg-purple-950/60 px-4 py-2 text-xs font-extrabold text-purple-100";
+        });
+        btn.className = "admin-tab-btn neon-btn shrink-0 rounded-2xl px-4 py-2 text-xs font-extrabold text-white";
+        document.querySelectorAll(".admin-tab-panel").forEach(panel => panel.classList.add("hidden"));
+        document.getElementById(`tab-${targetTab}`).classList.remove("hidden");
+      });
+    });
+
+    // حفظ معرّفات Firebase (hasan-7e417) وجلب GET ورفع PUT يدوياً
+    document.getElementById("saveFsConfigBtn").addEventListener("click", () => {
+      state.firebase = {
+        projectId: (document.getElementById("fsProjectIdInput").value || FIREBASE_DEFAULTS.projectId).trim(),
+        appId: (document.getElementById("fsAppIdInput").value || FIREBASE_DEFAULTS.appId).trim(),
+        apiKey: (document.getElementById("fsApiKeyInput").value || FIREBASE_DEFAULTS.apiKey).trim(),
+        authDomain: (document.getElementById("fsAuthDomainInput").value || FIREBASE_DEFAULTS.authDomain).trim(),
+        storageBucket: (document.getElementById("fsStorageBucketInput").value || FIREBASE_DEFAULTS.storageBucket).trim(),
+        messagingSenderId: (document.getElementById("fsSenderIdInput").value || FIREBASE_DEFAULTS.messagingSenderId).trim(),
+        docPath: (document.getElementById("fsDocPathInput").value || FIREBASE_DEFAULTS.docPath).trim()
+      };
+      saveLocalState();
+      logAdminSync(`تم حفظ إعدادات المشروع (${state.firebase.projectId} / ${state.firebase.docPath}).`, "ok");
+      showToast("تم حفظ إعدادات Firebase");
+    });
+
+    document.getElementById("adminGetBtn").addEventListener("click", manualGetFromFirestore);
+    document.getElementById("adminPutBtn").addEventListener("click", manualPutToFirestore);
+    document.getElementById("clearSyncLogBtn").addEventListener("click", () => {
+      document.getElementById("adminSyncLogBox").innerHTML = `<div class="text-purple-300/70">تم مسح السجل.</div>`;
+    });
+
+    // حفظ / تعديل خدمة
+    document.getElementById("saveServiceBtn").addEventListener("click", () => {
+      const name = document.getElementById("srvNameInput").value.trim();
+      const category = document.getElementById("srvCatInput").value;
+      const price = document.getElementById("srvPriceInput").value.trim() || "حسب الباقة";
+      const description = document.getElementById("srvDescInput").value.trim() || "خدمة رقمية سريعة ومضمونة.";
+
+      if (!name) {
+        showToast("يرجى كتابة اسم الخدمة");
+        return;
+      }
+
+      if (editingServiceId) {
+        const idx = state.services.findIndex(s => s.id === editingServiceId);
+        if (idx !== -1) {
+          state.services[idx] = {
+            ...state.services[idx],
+            name,
+            category,
+            price,
+            description,
+            defaultOrderMessage: `أريد طلب خدمة: ${name}`
+          };
+        }
+      } else {
+        state.services.unshift({
+          id: `srv-${Date.now()}`,
+          category,
+          name,
+          description,
+          price,
+          defaultOrderMessage: `أريد طلب خدمة: ${name}`
+        });
+      }
+
+      const doneMsg = editingServiceId ? `تم تعديل (${name})` : `تمت إضافة (${name})`;
+      resetServiceForm();
+      saveLocalState();
+      renderStorefront();
+      renderAdminServicesList();
+      logAdminSync(`${doneMsg} محلياً. استخدم "رفع PUT" للمزامنة عند الحاجة.`, "ok");
+      showToast(`${doneMsg} — اضغط رفع PUT للمزامنة`);
+    });
+
+    document.getElementById("cancelEditServiceBtn").addEventListener("click", resetServiceForm);
+    document.getElementById("adminServiceSearch").addEventListener("input", renderAdminServicesList);
+
+    // حفظ إعدادات المتجر والروابط
+    document.getElementById("saveStoreSettingsBtn").addEventListener("click", () => {
+      state.title = document.getElementById("editStoreName").value.trim() || "متجر مشهوور | Mashor Store";
+      state.brandLogo = document.getElementById("editBrandLogo").value.trim() || "M";
+      state.phone = document.getElementById("editWhatsappPhone").value.trim() || "963942282943";
+      state.copyright = document.getElementById("editCopyright").value.trim() || "© متجر مشهوور | Mashor Store";
+      state.subtitle = document.getElementById("editStoreSubtitle").value.trim() || "";
+      state.heroHeadline = document.getElementById("editHeroHeadline").value.trim() || "اطلب خدمتك أو اشتراكك فوراً عبر واتساب";
+
+      const tg = document.getElementById("editTelegramUrl").value.trim() || "https://t.me/";
+      const ig = document.getElementById("editInstagramUrl").value.trim() || "https://instagram.com/";
+      const waPhone = getCleanPhone();
+
+      state.socials = [
+        { label: "تيليجرام", url: tg },
+        { label: "واتساب", url: `https://wa.me/${waPhone}` },
+        { label: "إنستغرام", url: ig }
+      ];
+
+      saveLocalState();
+      renderStorefront();
+      logAdminSync("تم حفظ إعدادات المتجر والروابط محلياً. استخدم زر رفع PUT لنشرها عند الحاجة.", "ok");
+      showToast("تم حفظ الإعدادات — اضغط رفع PUT للمزامنة");
+    });
+
+    // تغيير كلمة السر (SHA-256)
+    document.getElementById("updatePassBtn").addEventListener("click", async () => {
+      const p1 = document.getElementById("newPassInput").value;
+      const p2 = document.getElementById("confirmPassInput").value;
+      const statusEl = document.getElementById("passStatusMsg");
+
+      if (!p1 || p1.length < 4) {
+        statusEl.className = "min-h-[1.25rem] text-xs font-bold text-rose-400";
+        statusEl.textContent = "كلمة السر يجب أن تكون 4 أحرف على الأقل.";
+        return;
+      }
+      if (p1 !== p2) {
+        statusEl.className = "min-h-[1.25rem] text-xs font-bold text-rose-400";
+        statusEl.textContent = "كلمتا المرور غير متطابقتين.";
+        return;
+      }
+
+      state.adminPasswordHash = await sha256Hex(p1);
+      document.getElementById("newPassInput").value = "";
+      document.getElementById("confirmPassInput").value = "";
+      saveLocalState();
+      statusEl.className = "min-h-[1.25rem] text-xs font-bold text-emerald-400";
+      statusEl.textContent = "تم تحديث كلمة السر (SHA-256). استخدم (رفع PUT) لنشرها عند الرغبة.";
+      logAdminSync("تم تحديث كلمة سر الأدمن (SHA-256) محلياً.", "ok");
+    });
+
+    // تصدير واستيراد واستعادة الافتراضي
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mashor-store-hasan-7e417.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      logAdminSync("تم تصدير ملف النسخة الاحتياطية JSON.", "ok");
+      showToast("تم تصدير ملف JSON");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.services)) {
+            state = {
+              ...createDefaultState(),
+              ...parsed,
+              firebase: {
+                ...FIREBASE_DEFAULTS,
+                ...(parsed.firebase || {})
+              }
+            };
+            saveLocalState();
+            renderStorefront();
+            populateAdminForms();
+            logAdminSync(`تم استيراد ${state.services.length} خدمة من ملف JSON.`, "ok");
+            showToast("تم استيراد البيانات بنجاح");
+          } else {
+            logAdminSync("ملف JSON غير صالح.", "err");
+            showToast("صيغة الملف غير صالحة");
+          }
+        } catch (err) {
+          logAdminSync(`خطأ في قراءة JSON: ${err.message}`, "err");
+          showToast("تعذر قراءة الملف");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("restoreDefaultsBtn").addEventListener("click", () => {
+      state.services = createDefaultServices();
+      resetServiceForm();
+      saveLocalState();
+      renderStorefront();
+      renderAdminServicesList();
+      logAdminSync("تمت استعادة 84 خدمة افتراضية محلياً.", "ok");
+      showToast("تمت استعادة 84 خدمة افتراضية");
+    });
+
+    // تهيئة أولية بدون أي مزامنة خلفية تلقائية
+    populateCategorySelect();
+    renderStorefront();
+  </script>
+</body>
+</html>
